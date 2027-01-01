@@ -1573,7 +1573,7 @@ button, input, select, textarea {
 
 @page {
   size: A4 portrait;
-  margin: 0.7mm 0.7mm;
+  margin: 0.2cm 0.2cm;
 }
 
 @media print {
