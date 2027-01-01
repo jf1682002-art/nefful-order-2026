@@ -632,18 +632,18 @@
         <hr class="of-cut" />
         <div class="of-banner tight">付款內容（用於傳真/電郵訂單）</div>
         <div class="of-paybox">
-          <div class="of-pay-row" style="border-bottom:1px solid #999; padding-bottom:3px;">
-            <span style="font-size:8px;">* 信用卡盜用為嚴重罪行，違法者可能面臨有期徒刑、拘役或罰金之處罰。</span>
-            <span>付款日期：<span class="of-underline" style="min-width:36px; text-align:center;">${esc(py)}</span> 年 <span class="of-underline" style="min-width:24px; text-align:center;">${esc(pm)}</span> 月 <span class="of-underline" style="min-width:24px; text-align:center;">${esc(pd)}</span> 日</span>
+          <div class="of-pay-row of-pay-top">
+            <span class="of-pay-warning">* 信用卡盜用為嚴重罪行，違法者可能面臨有期徒刑、拘役或罰金之處罰。</span>
+            <span class="of-pay-date">付款日期：<span class="of-underline" style="min-width:34pt; text-align:center;">${esc(py)}</span> 年 <span class="of-underline" style="min-width:22pt; text-align:center;">${esc(pm)}</span> 月 <span class="of-underline" style="min-width:22pt; text-align:center;">${esc(pd)}</span> 日</span>
           </div>
           <div class="of-pay-row">
-            <span>訂單編號：<span class="of-underline" style="min-width:190px;"></span></span>
-            <span>發票號碼：<span class="of-underline" style="min-width:190px;"></span></span>
+            <span>訂單編號：<span class="of-underline" style="min-width:170pt;"></span></span>
+            <span>發票號碼：<span class="of-underline" style="min-width:170pt;"></span></span>
           </div>
           <div class="of-pay-row">
-            <span>持卡人姓名：<span class="of-underline" style="min-width:150px;">${esc(f.chName)}</span></span>
-            <span>持卡人編號：<span class="of-underline" style="min-width:105px;">${esc(f.chId)}</span></span>
-            <span>聯絡電話：<span class="of-underline" style="min-width:120px;">${esc(f.chPhone)}</span></span>
+            <span>持卡人姓名：<span class="of-underline" style="min-width:130pt;">${esc(f.chName)}</span></span>
+            <span>持卡人編號：<span class="of-underline" style="min-width:88pt;">${esc(f.chId)}</span></span>
+            <span>聯絡電話：<span class="of-underline" style="min-width:105pt;">${esc(f.chPhone)}</span></span>
           </div>
           <div class="of-pay-row">
             <span>信用卡號( 16 碼 )：${cardBoxes}</span>
@@ -652,13 +652,13 @@
           <div class="of-pay-row" style="align-items:flex-start;">
             <div>
               <div>${cb(f.installment === '3' || f.installment === '6')} 分期 &nbsp; ${cb(f.installment === '3')} 三期(中信、台新、玉山、星展) / ${cb(f.installment === '6')} 六期(僅限玉山銀行)</div>
-              <div style="margin-top:2px;">${cb(f.installment === 'none')} 不分期</div>
+              <div style="margin-top:2pt;">${cb(f.installment === 'none')} 不分期</div>
             </div>
-            <span>發卡銀行：<span class="of-underline" style="min-width:140px;">${esc(f.cardBank)}</span></span>
+            <span>發卡銀行：<span class="of-underline" style="min-width:125pt;">${esc(f.cardBank)}</span></span>
           </div>
-          <div class="of-pay-row" style="padding-top:3px;">
-            <strong>持卡人簽名：<span class="of-underline" style="min-width:220px;"></span></strong>
-            <strong>授權付款金額(NT$)：<span class="of-underline" style="min-width:180px; font-size:11px;">${t.hasItems ? fmt(t.grandTotal) : ''}</span></strong>
+          <div class="of-pay-row of-pay-sign">
+            <strong>持卡人簽名：<span class="of-underline" style="min-width:175pt;"></span></strong>
+            <strong>授權付款金額(NT$)：<span class="of-underline of-auth-amount" style="min-width:150pt;">${t.hasItems ? fmt(t.grandTotal) : ''}</span></strong>
           </div>
         </div>`
       : '';
@@ -761,11 +761,11 @@
 
         <div class="of-split">
           <div>
-            <div style="font-size:10px; font-weight:700; margin-bottom:2px;">${cb(state.deliveryMode === 'pickup')} 現場取貨</div>
+            <div class="of-split-title">${cb(state.deliveryMode === 'pickup')} 現場取貨</div>
             <div style="font-weight:700;">買受人可授權一名代表人前往公司辦理付款或退貨事宜，若發生任何欺瞞、瑕疵或逾越權限之情形，應由付款人或是代辦人自行負責，公司並將依法追究相關賠償責任。</div>
           </div>
           <div>
-            <div style="font-size:10px; font-weight:700; margin-bottom:2px;">傳真/電郵 訂單</div>
+            <div class="of-split-title">傳真/電郵 訂單</div>
             <div>◎ 欲郵寄者，請於當日 16:30 前完成付款。</div>
             <div>◎ 所有商品須於付款完成後 7 天之內取貨。如逾期，第 15 天起每日酌收儲物費用 NT$50，以此類推。</div>
           </div>
@@ -826,11 +826,11 @@
           </div>
           <div>
             <div class="of-cu-h">收款確認</div>
-            <div class="of-cu-b">客戶服務部</div>
+            <div class="of-cu-b of-cu-watermark">客戶服務部</div>
           </div>
           <div>
             <div class="of-cu-h">取貨確認</div>
-            <div class="of-cu-b">商品管理部</div>
+            <div class="of-cu-b of-cu-watermark">商品管理部</div>
           </div>
         </div>
 
