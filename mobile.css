@@ -1573,7 +1573,7 @@ button, input, select, textarea {
 
 @page {
   size: A4 portrait;
-  margin: 6mm 7mm;
+  margin: 0.7mm 0.7mm;
 }
 
 @media print {
@@ -1581,6 +1581,7 @@ button, input, select, textarea {
     background: #fff !important;
     margin: 0 !important;
     padding: 0 !important;
+    width: 100% !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -1593,9 +1594,15 @@ button, input, select, textarea {
 
   .print-only-container {
     display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
   }
 
   .print-only-container .official-sheet {
     width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 }
