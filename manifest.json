@@ -1,0 +1,26 @@
+{
+  "name": "妮芙露台灣 行動商品訂購單",
+  "short_name": "妮芙露訂購單",
+  "description": "2026 簡冊（7月-12月）146 項商品互動式行動訂購單，支援即時計算運費、總業績與應付總金額，離線可用並可輸出官方 A4 PDF 訂購單。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#9b7e43",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
