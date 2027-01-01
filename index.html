@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#9b7e43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="妮芙露訂購單" />
+  <title>妮芙露台灣 行動訂購單｜2026 簡冊 App</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./mobile.css" />
+</head>
+<body>
+
+  <!-- ================= MOBILE APP SHELL ================= -->
+  <div class="app-shell">
+
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="app-header-left">
+        <div class="app-logo-badge">N</div>
+        <div class="app-title-wrap">
+          <div class="app-title">妮芙露行動訂購單</div>
+          <div class="app-subtitle">2026 台灣簡冊（7–12月）· 146 品項</div>
+        </div>
+      </div>
+      <div class="app-header-actions">
+        <button type="button" class="header-chip-btn" id="btn-install-app">加入主畫面</button>
+      </div>
+    </header>
+
+    <!-- Live Free-Shipping Progress & Total Strip -->
+    <div class="mini-summary-bar">
+      <div class="mini-shipping-info">
+        <div class="mini-shipping-text neutral" id="mini-ship-text">尚未選擇商品（滿 NT$18,000 免運）</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="mini-ship-progress"></div>
+        </div>
+      </div>
+      <div class="mini-total-pill" id="mini-total-jump" role="button" tabindex="0">
+        <div class="mini-total-amt" id="mini-grand-total">NT$ 0</div>
+        <div class="mini-total-pv" id="mini-total-pv">業績 0</div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: 選購商品 ================= -->
+    <section class="tab-panel active" id="tab-catalog">
+      <div class="search-sticky">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            class="search-input"
+            id="catalog-search"
+            placeholder="搜尋編號或品名（例：BI020、床單、襪、魚油）"
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear" id="btn-search-clear" aria-label="清除搜尋">&times;</button>
+        </div>
+        <div class="cat-scroll" id="catalog-cats"></div>
+      </div>
+
+      <div class="catalog-count">
+        <span id="catalog-count-label">共 146 項商品</span>
+        <span id="catalog-slots-label">訂購單已用 0 / 10 列</span>
+      </div>
+
+      <div class="product-list" id="catalog-list"></div>
+    </section>
+
+    <!-- ================= TAB 2: 訂購明細 ================= -->
+    <section class="tab-panel" id="tab-cart">
+      <!-- Delivery Mode Card -->
+      <div class="card">
+        <div class="card-title-row">
+          <div>
+            <h2 class="card-title">取貨與配送方式</h2>
+            <p class="card-subtitle">滿 NT$18,000 免運（不含 TW898 事業袋）</p>
+          </div>
+        </div>
+        <div class="delivery-pills" id="delivery-pills">
+          <button type="button" class="delivery-pill active" data-mode="mail">
+            <span class="dp-main">郵寄配送</span>
+            <span class="dp-sub">未滿收 NT$150</span>
+          </button>
+          <button type="button" class="delivery-pill" data-mode="pickup">
+            <span class="dp-main">現場取貨</span>
+            <span class="dp-sub">免收運費</span>
+          </button>
+          <button type="button" class="delivery-pill" data-mode="island">
+            <span class="dp-main">台灣離島</span>
+            <span class="dp-sub">自填實支運費</span>
+          </button>
+        </div>
+        <div class="island-input-row" id="island-fee-row">
+          <span style="font-size:13.5px; font-weight:700;">宅配實際運費 (NT$)</span>
+          <input type="number" id="m-island-fee" min="0" step="10" value="0" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="cart-slot-header">
+        <strong id="cart-count-title">已選商品明細（0 / 10 列）</strong>
+        <button type="button" class="link-chip-btn" id="btn-go-add-more">+ 繼續選購</button>
+      </div>
+
+      <div id="cart-container"></div>
+
+      <!-- Summary Totals Card -->
+      <div class="totals-card" id="cart-totals-card">
+        <div class="total-line sub">
+          <span>商品小計（共 <span id="sum-qty">0</span> 件）</span>
+          <span id="sum-subtotal">NT$ 0</span>
+        </div>
+        <div class="total-line sub">
+          <span id="sum-shipping-label">運費 (NT$)</span>
+          <span id="sum-shipping">NT$ 0</span>
+        </div>
+        <div class="total-line">
+          <span>訂單總業績 (PV)</span>
+          <strong id="sum-pv">0</strong>
+        </div>
+        <div class="total-line grand">
+          <span>應付總金額 (NT$)</span>
+          <span class="val" id="sum-grand">NT$ 0</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-full btn-gold" id="btn-next-to-info">下一步：填寫買受人與運送資料 →</button>
+    </section>
+
+    <!-- ================= TAB 3: 買受人與付款資料 ================= -->
+    <section class="tab-panel" id="tab-info">
+
+      <!-- Buyer & Sponsor -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">買受人與推薦人</h2>
+          <button type="button" class="link-chip-btn" id="btn-save-profile">記住常用資料</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="m-buyer-name">買受人姓名</label>
+            <input type="text" class="m-input" id="m-buyer-name" placeholder="輸入姓名" />
+          </div>
+          <div class="form-field">
+            <label for="m-buyer-id">買受人編號</label>
+            <input type="text" class="m-input" id="m-buyer-id" placeholder="會員編號" />
+          </div>
+          <div class="form-field">
+            <label for="m-sponsor-name">推薦人姓名</label>
+            <input type="text" class="m-input" id="m-sponsor-name" placeholder="輸入姓名" />
+          </div>
+          <div class="form-field">
+            <label for="m-sponsor-id">推薦人編號</label>
+            <input type="text" class="m-input" id="m-sponsor-id" placeholder="推薦人編號" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Payer & Agent -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">付款人與代辦人</h2>
+          <button type="button" class="link-chip-btn" id="btn-payer-same">付款人同買受人</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="m-payer-name">付款人姓名</label>
+            <input type="text" class="m-input" id="m-payer-name" />
+          </div>
+          <div class="form-field">
+            <label for="m-payer-id">付款人編號</label>
+            <input type="text" class="m-input" id="m-payer-id" />
+          </div>
+          <div class="form-field full">
+            <label for="m-payer-phone">付款人電話</label>
+            <input type="tel" class="m-input" id="m-payer-phone" placeholder="例：0912-345-678" />
+          </div>
+          <div class="form-field">
+            <label for="m-agent-name">代辦人姓名</label>
+            <input type="text" class="m-input" id="m-agent-name" />
+          </div>
+          <div class="form-field">
+            <label for="m-agent-id">代辦人編號</label>
+            <input type="text" class="m-input" id="m-agent-id" />
+          </div>
+          <div class="form-field full">
+            <label for="m-agent-phone">代辦人電話</label>
+            <input type="tel" class="m-input" id="m-agent-phone" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Receiver & Address -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">收件與運送資料</h2>
+          <button type="button" class="link-chip-btn" id="btn-receiver-same">收件人同買受人</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="m-receiver-name">收件人姓名</label>
+            <input type="text" class="m-input" id="m-receiver-name" />
+          </div>
+          <div class="form-field">
+            <label for="m-receiver-id">收件人編號</label>
+            <input type="text" class="m-input" id="m-receiver-id" />
+          </div>
+          <div class="form-field">
+            <label for="m-receiver-phone">收件人電話</label>
+            <input type="tel" class="m-input" id="m-receiver-phone" />
+          </div>
+          <div class="form-field">
+            <label for="m-zip">郵遞區號（3碼）</label>
+            <input type="text" class="m-input" id="m-zip" maxlength="3" inputmode="numeric" placeholder="例：105" />
+          </div>
+          <div class="form-field full">
+            <label for="m-address">收件人地址</label>
+            <input type="text" class="m-input" id="m-address" placeholder="縣市、區、路街巷弄號樓" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Flags -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">訂單選項</h2>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>生日禮</label>
+            <div class="choice-row" data-choice-group="birthday">
+              <button type="button" class="choice-pill" data-val="yes">是</button>
+              <button type="button" class="choice-pill" data-val="no">否</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>傳真 / 電郵訂單</label>
+            <div class="choice-row" data-choice-group="faxOrder">
+              <button type="button" class="choice-pill" data-val="yes">是</button>
+              <button type="button" class="choice-pill" data-val="no">否</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="m-queue-no">現場燈號（選填）</label>
+            <input type="text" class="m-input" id="m-queue-no" />
+          </div>
+          <div class="form-field" style="justify-content: flex-end;">
+            <label class="switch-row" style="height:42px; padding:0 4px;">
+              <span style="font-size:13.5px; color:var(--text);">重複傳真</span>
+              <input type="checkbox" class="switch-input" id="m-dup-fax" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credit Card Payment Slip (Optional) -->
+      <div class="card">
+        <label class="switch-row">
+          <div>
+            <div class="switch-label">附上傳真／電郵信用卡付款聯</div>
+            <div class="card-subtitle">自動帶入應付總金額，列印時附於訂購單下方</div>
+          </div>
+          <input type="checkbox" class="switch-input" id="m-show-pay-slip" checked />
+        </label>
+
+        <div class="card-slip-fields" id="m-pay-slip-fields">
+          <div class="security-note">為保護您的安全，信用卡號與有效期限僅留存於本次畫面列印，不會寫入手機本機暫存。</div>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="m-pay-date">付款日期</label>
+              <input type="date" class="m-input" id="m-pay-date" />
+            </div>
+            <div class="form-field">
+              <label for="m-ch-name">持卡人姓名</label>
+              <input type="text" class="m-input" id="m-ch-name" />
+            </div>
+            <div class="form-field">
+              <label for="m-ch-id">持卡人編號</label>
+              <input type="text" class="m-input" id="m-ch-id" />
+            </div>
+            <div class="form-field full">
+              <label for="m-ch-phone">聯絡電話</label>
+              <input type="tel" class="m-input" id="m-ch-phone" />
+            </div>
+            <div class="form-field full">
+              <label for="m-card-no">信用卡號（16 碼，選填或印出後手寫）</label>
+              <input type="text" class="m-input" id="m-card-no" maxlength="19" inputmode="numeric" placeholder="0000-0000-0000-0000" />
+            </div>
+            <div class="form-field">
+              <label for="m-card-exp">有效期限 (MM/YYYY)</label>
+              <input type="text" class="m-input" id="m-card-exp" maxlength="7" placeholder="MM/YYYY" />
+            </div>
+            <div class="form-field">
+              <label for="m-card-bank">發卡銀行</label>
+              <input type="text" class="m-input" id="m-card-bank" placeholder="例：玉山銀行" />
+            </div>
+            <div class="form-field full">
+              <label>分期方式</label>
+              <div class="choice-row" data-choice-group="installment">
+                <button type="button" class="choice-pill active" data-val="none">不分期</button>
+                <button type="button" class="choice-pill" data-val="3">三期</button>
+                <button type="button" class="choice-pill" data-val="6">六期(玉山)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-full btn-gold" id="btn-next-to-export">下一步：預覽並輸出訂購單 →</button>
+    </section>
+
+    <!-- ================= TAB 4: 輸出訂購單 ================= -->
+    <section class="tab-panel" id="tab-export">
+      <div class="export-actions">
+        <button type="button" class="btn-full btn-gold" id="btn-print-pdf">列印 / 儲存為官方 A4 PDF 訂購單</button>
+        <div class="export-row-2">
+          <button type="button" class="btn-full btn-green" id="btn-share-line">分享至 LINE</button>
+          <button type="button" class="btn-full btn-outline" id="btn-copy-text">複製文字明細</button>
+        </div>
+        <div class="export-row-2">
+          <button type="button" class="btn-full btn-outline" id="btn-save-history">儲存本筆紀錄</button>
+          <button type="button" class="btn-full btn-danger-outline" id="btn-clear-order">清空重新填寫</button>
+        </div>
+      </div>
+
+      <!-- Export Options -->
+      <div class="card">
+        <label class="switch-row">
+          <span class="switch-label">輸出訂購單時附註中文品名</span>
+          <input type="checkbox" class="switch-input" id="m-print-names" />
+        </label>
+      </div>
+
+      <!-- Live Official Form Preview -->
+      <div class="preview-card">
+        <div class="card-title-row">
+          <div>
+            <h2 class="card-title">官方訂購單預覽（NF-TB-P0901C）</h2>
+            <p class="card-subtitle">左右滑動可檢視完整 A4 表單內容</p>
+          </div>
+        </div>
+        <div class="preview-viewport" id="preview-viewport">
+          <!-- Populated dynamically with exact official form markup -->
+        </div>
+        <div class="preview-hint">點擊上方「列印 / 儲存為官方 A4 PDF 訂購單」即可單頁完整輸出</div>
+      </div>
+
+      <!-- Saved Order History -->
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">歷史訂單紀錄</h2>
+          <span class="card-subtitle" id="history-count">0 筆</span>
+        </div>
+        <div class="history-list" id="history-list">
+          <div style="font-size:13px; color:var(--text-sub); text-align:center; padding:8px 0;">尚無儲存的訂單紀錄</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <button type="button" class="nav-btn active" data-tab="catalog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>選購商品</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span>訂購明細</span>
+        <span class="nav-badge" id="nav-cart-badge">0</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>收件資料</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        <span>輸出訂購單</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= BOTTOM SHEET: PRODUCT SPEC PICKER ================= -->
+  <div class="sheet-backdrop" id="spec-backdrop">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="code-pill" id="spec-code"></span>
+            <span class="cat-mini" id="spec-cat"></span>
+            <span class="warn-mini" id="spec-warn" style="display:none;">不計入滿額免運</span>
+          </div>
+          <h3 class="sheet-title" id="spec-title"></h3>
+        </div>
+        <button type="button" class="sheet-close" id="btn-close-spec" aria-label="關閉">&times;</button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="spec-section">
+          <div class="spec-label">
+            <span>選擇尺寸</span>
+            <span id="spec-unit-pv" style="color:var(--gold-dark);"></span>
+          </div>
+          <div class="spec-chips" id="spec-sizes"></div>
+        </div>
+
+        <div class="spec-section">
+          <div class="spec-label"><span>選擇顏色</span></div>
+          <div class="spec-chips" id="spec-colors"></div>
+          <div class="spec-hint" id="spec-color-hint" style="display:none;"></div>
+        </div>
+
+        <div class="spec-section qty-row">
+          <span class="spec-label" style="margin:0;">購買數量</span>
+          <div class="stepper">
+            <button type="button" id="spec-qty-minus">−</button>
+            <span id="spec-qty-val">1</span>
+            <button type="button" id="spec-qty-plus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <button type="button" class="btn-full btn-gold" id="btn-confirm-spec">加入訂購單</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM SHEET: INSTALL PWA GUIDE ================= -->
+  <div class="sheet-backdrop" id="install-backdrop">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-label="安裝到手機主畫面">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <span class="code-pill">PWA 行動 App</span>
+          <h3 class="sheet-title">加入手機主畫面（免上架安裝）</h3>
+        </div>
+        <button type="button" class="sheet-close" id="btn-close-install" aria-label="關閉">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div id="android-install-block" style="display:none; margin-bottom:14px;">
+          <button type="button" class="btn-full btn-gold" id="btn-trigger-pwa-install">立即安裝至手機主畫面</button>
+        </div>
+        <p style="margin:0 0 8px; font-weight:700;">iPhone（Safari 瀏覽器）：</p>
+        <ol class="install-steps">
+          <li>點擊畫面下方的 <strong>「分享」</strong> 圖示（方框加上箭頭）。</li>
+          <li>向下滑動點選 <strong>「加入主畫面」</strong>。</li>
+          <li>點擊右上角 <strong>「新增」</strong>，即可在桌面像一般 App 一樣全螢幕開啟，並支援離線使用！</li>
+        </ol>
+        <p style="margin:0 0 8px; font-weight:700;">Android（Chrome 瀏覽器）：</p>
+        <ol class="install-steps">
+          <li>點擊右上角 <strong>「⋮」選單</strong>。</li>
+          <li>選擇 <strong>「加到主畫面」</strong> 或 <strong>「安裝應用程式」</strong> 即可完成。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= PRINT-ONLY OFFICIAL A4 ORDER FORM ================= -->
+  <div class="print-only-container" id="print-only-container"></div>
+
+  <script src="./products.js"></script>
+  <script src="./mobile.js"></script>
+</body>
+</html>
